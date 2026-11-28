@@ -257,14 +257,22 @@ nav.main a:hover { color: var(--pine); text-decoration: none; }
 .hero-photo img {
   border-radius: 18px;
   box-shadow: var(--shadow);
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 4.2;
   object-fit: cover;
-  object-position: center 15%;
   width: 100%;
+}
+@media (max-width: 900px) {
+  .hero-photo img { aspect-ratio: 16 / 10; }
+}
+/* Portrait headshots (square source): show the whole photo, never crop the head */
+.hero-photo--portrait img {
+  aspect-ratio: 1 / 1;
+  object-position: center 15%;
   height: auto;
 }
 @media (max-width: 900px) {
-  .hero-photo { max-width: 460px; margin-inline: auto; }
+  .hero-photo--portrait { max-width: 460px; margin-inline: auto; }
+  .hero-photo--portrait img { aspect-ratio: 1 / 1; }
 }
 .hero-card {
   position: absolute;
