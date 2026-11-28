@@ -1,0 +1,3 @@
+.DS_Store
+# Raw multi-megabyte master originals stay local (never deployed to Cloudflare Pages)
+assets/img-src/

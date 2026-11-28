@@ -11,9 +11,15 @@ mkdir -p "$OUT_DIR"
 
 build_portrait_4x5() {
   local name="$1"
-  local src="$SRC_DIR/$name.jpg"
-  if [[ ! -f "$src" ]]; then
-    echo "Skipping $name (no master at $src)"
+  local src=""
+  for ext in png jpg jpeg tif tiff; do
+    if [[ -f "$SRC_DIR/$name.$ext" ]]; then
+      src="$SRC_DIR/$name.$ext"
+      break
+    fi
+  done
+  if [[ -z "$src" ]]; then
+    echo "Skipping $name (no master found at $SRC_DIR/$name.{png,jpg,jpeg,tif,tiff})"
     return 0
   fi
 
@@ -37,13 +43,15 @@ build_portrait_4x5() {
   fi
 
   local tmp
-  tmp=$(mktemp -t "${name}_master.XXXXXX.jpg")
+  tmp=$(mktemp -t "${name}_master")
+  mv "$tmp" "${tmp}.png"
+  tmp="${tmp}.png"
   trap 'rm -f "$tmp"' RETURN
 
   if (( crop_w != w || crop_h != h )); then
-    sips --cropOffset "$offset_y" "$offset_x" -c "$crop_h" "$crop_w" "$src" --out "$tmp" >/dev/null
+    sips --cropOffset "$offset_y" "$offset_x" -c "$crop_h" "$crop_w" -s format png "$src" --out "$tmp" >/dev/null
   else
-    cp "$src" "$tmp"
+    sips -s format png "$src" --out "$tmp" >/dev/null
   fi
 
   # Main hero output (cap at 1200x1500; never upscale beyond master)
@@ -52,27 +60,31 @@ build_portrait_4x5() {
     main_w=$crop_w
   fi
   local main_h=$(( main_w * 5 / 4 ))
-  sips -z "$main_h" "$main_w" -s format jpeg -s formatOptions 82 "$tmp" --out "$OUT_DIR/${name}.jpg" >/dev/null
+  sips -z "$main_h" "$main_w" -s format jpeg -s formatOptions 72 "$tmp" --out "$OUT_DIR/${name}.jpg" >/dev/null
 
   # Responsive mobile/tablet variants (never upscale)
-  for target_w in 640 480; do
+  for target_w in 960 640 480; do
     if (( crop_w >= target_w )); then
       local target_h=$(( target_w * 5 / 4 ))
-      sips -z "$target_h" "$target_w" -s format jpeg -s formatOptions 80 "$tmp" --out "$OUT_DIR/${name}-${target_w}.jpg" >/dev/null
+      sips -z "$target_h" "$target_w" -s format jpeg -s formatOptions 74 "$tmp" --out "$OUT_DIR/${name}-${target_w}.jpg" >/dev/null
     fi
   done
 
   # 1200x630 Open Graph / Twitter social share image (portrait centered on site cream #F7F4EE, no head/chin crop)
-  local og_tmp
-  og_tmp=$(mktemp -t "${name}_og.XXXXXX.jpg")
+  local og_tmp og_padded
+  og_tmp=$(mktemp -t "${name}_og")
+  mv "$og_tmp" "${og_tmp}.png"
+  og_tmp="${og_tmp}.png"
+  og_padded="${og_tmp%.png}_pad.png"
   local og_h=630
   local og_inner_w=$(( og_h * 4 / 5 ))
-  sips -z "$og_h" "$og_inner_w" "$tmp" --out "$og_tmp" >/dev/null
-  sips -p 630 1200 --padColor F7F4EE -s format jpeg -s formatOptions 82 "$og_tmp" --out "$OUT_DIR/${name}-og.jpg" >/dev/null
-  rm -f "$og_tmp"
+  sips -z "$og_h" "$og_inner_w" -s format png "$tmp" --out "$og_tmp" >/dev/null
+  sips -p 630 1200 --padColor F7F4EE "$og_tmp" --out "$og_padded" >/dev/null
+  sips -s format jpeg -s formatOptions 78 "$og_padded" --out "$OUT_DIR/${name}-og.jpg" >/dev/null
+  rm -f "$og_tmp" "$og_padded"
 
   # Print output dimensions and sizes
-  for out in "$OUT_DIR/${name}.jpg" "$OUT_DIR/${name}-640.jpg" "$OUT_DIR/${name}-480.jpg" "$OUT_DIR/${name}-og.jpg"; do
+  for out in "$OUT_DIR/${name}.jpg" "$OUT_DIR/${name}-960.jpg" "$OUT_DIR/${name}-640.jpg" "$OUT_DIR/${name}-480.jpg" "$OUT_DIR/${name}-og.jpg"; do
     if [[ -f "$out" ]]; then
       local ow oh sz
       ow=$(sips -g pixelWidth "$out" | awk '/pixelWidth/ {print $2}')
