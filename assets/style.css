@@ -669,6 +669,23 @@ section h2 {
   font-size: clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem);
   margin: 30px 0 12px;
 }
+/* Credential badges inside light/dark prose sections (e.g. About page) */
+.prose .cred {
+  border-color: var(--line);
+  background: var(--bg-raise);
+}
+.prose .cred strong { color: var(--ink); }
+.prose .cred span { color: var(--ink-2); }
+/* Scannable bullet indicator for checklist items without an inline SVG */
+.checklist li:not(:has(svg))::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brass);
+  flex: none;
+  margin-top: 0.55em;
+}
 .area-note {
   margin-top: 20px;
   padding: 14px 16px;
