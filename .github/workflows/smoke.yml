@@ -19,7 +19,7 @@ jobs:
           for f in index.html _redirects _headers robots.txt sitemap.xml llms.txt assets/style.css assets/site.js; do
             test -f "$f" || { echo "Missing: $f"; exit 1; }
           done
-          for d in about-james-allen marriage-counseling family-counseling adhd-support addiction-recovery anger-management-conflict-resolution; do
+          for d in about-james-allen marriage-counseling family-counseling adhd-support addiction-recovery anger-management-conflict-resolution speaking-seminars services depression-counseling anxiety-counseling grief-trauma-counseling bipolar-counseling communication-skills career-development personal-relationships single-adult-relationships; do
             test -f "$d/index.html" || { echo "Missing: $d/index.html"; exit 1; }
           done
           echo "All required files present."
@@ -36,14 +36,52 @@ jobs:
       - name: Validate site.js syntax
         run: node --check assets/site.js
 
-      - name: Basic HTML sanity (doctype + title)
+      - name: Basic HTML sanity (doctype + title, all pages)
         run: |
           set -euo pipefail
-          for f in index.html about-james-allen/index.html marriage-counseling/index.html; do
+          for f in index.html */index.html; do
             head -c 200 "$f" | grep -qi '<!doctype html' || { echo "Bad doctype: $f"; exit 1; }
             grep -qi '<title>' "$f" || { echo "Missing title: $f"; exit 1; }
           done
           echo "HTML sanity OK."
+
+      - name: Page metadata, nav and JSON-LD (all pages)
+        run: |
+          python3 - <<'EOF'
+          import glob, json, re, sys
+          files = ['index.html'] + sorted(glob.glob('*/index.html'))
+          errors = []
+          for f in files:
+              s = open(f, encoding='utf-8').read()
+              canon = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', s)
+              ogurl = re.search(r'<meta\s+property="og:url"\s+content="([^"]+)"', s)
+              if not canon or not canon.group(1).endswith('/'):
+                  errors.append(f"{f}: canonical missing or no trailing slash")
+              if not ogurl or not ogurl.group(1).endswith('/'):
+                  errors.append(f"{f}: og:url missing or no trailing slash")
+              if canon and ogurl and canon.group(1) != ogurl.group(1):
+                  errors.append(f"{f}: canonical != og:url")
+              for needle in ('property="og:title"', 'property="og:image"', 'name="twitter:card"',
+                             'rel="preconnect" href="https://fonts.googleapis.com"'):
+                  if needle not in s:
+                      errors.append(f"{f}: missing {needle}")
+              lds = re.findall(r'<script\s+type="application/ld\+json">\s*(.*?)\s*</script>', s, re.S)
+              if not lds:
+                  errors.append(f"{f}: no JSON-LD")
+              for i, ld in enumerate(lds):
+                  try:
+                      json.loads(ld)
+                  except Exception as e:
+                      errors.append(f"{f}: invalid JSON-LD #{i}: {e}")
+              nav = re.search(r'<nav class="main"[^>]*>(.*?)</nav>', s, re.S)
+              labels = re.findall(r'<a\s+href="[^"]+"[^>]*>([^<]+)</a>', nav.group(1)) if nav else []
+              if labels != ['Services', 'About James', 'Speaking', 'Approach', 'Visit']:
+                  errors.append(f"{f}: nav links are {labels}")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"Metadata OK for {len(files)} pages.")
+          EOF
 
       - name: Sitemap uses trailing-slash canonicals
         run: |
