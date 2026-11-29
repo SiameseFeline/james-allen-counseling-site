@@ -83,6 +83,76 @@ jobs:
           print(f"Metadata OK for {len(files)} pages.")
           EOF
 
+      - name: Image, OG asset, and typography guardrails
+        run: |
+          python3 - <<'EOF'
+          import glob, os, re, subprocess, sys
+
+          errors = []
+          files = ['index.html'] + sorted(glob.glob('*/index.html'))
+
+          # 1. No raw masters tracked in assets/img-src/
+          tracked = subprocess.check_output(['git', 'ls-files', 'assets/img-src']).decode().strip()
+          if tracked:
+              errors.append(f"Raw masters tracked in git under assets/img-src/: {tracked}")
+
+          # 2. Every file in assets/img/ must be under 400 KB and have valid JPEG/PNG/WebP magic bytes
+          for img_path in sorted(glob.glob('assets/img/*')):
+              if os.path.basename(img_path).startswith('.'):
+                  continue
+              sz = os.path.getsize(img_path)
+              if sz > 400_000:
+                  errors.append(f"{img_path}: exceeds 400KB budget ({sz} bytes)")
+              hdr = open(img_path, 'rb').read(12)
+              if img_path.endswith(('.jpg', '.jpeg')) and not hdr.startswith(b'\xff\xd8\xff'):
+                  errors.append(f"{img_path}: extension is .jpg but file is not JPEG")
+              elif img_path.endswith('.png') and not hdr.startswith(b'\x89PNG\r\n\x1a\n'):
+                  errors.append(f"{img_path}: extension is .png but file is not PNG")
+
+          # 3. Every <img> must have alt, width, height, decoding="async", and existing src/srcset files
+          img_count = 0
+          for f in files:
+              s = open(f, encoding='utf-8').read()
+              if 'rel="sitemap"' not in s:
+                  errors.append(f"{f}: missing rel=\"sitemap\"")
+              for needle in ('property="og:image:width"', 'property="og:image:height"'):
+                  if needle not in s:
+                      errors.append(f"{f}: missing {needle}")
+              og_img = re.search(r'property="og:image"\s+content="https://woodlandschristiancounseling\.com/([^"]+)"', s)
+              if not og_img or not os.path.isfile(og_img.group(1)):
+                  errors.append(f"{f}: og:image missing on disk")
+              px_inline = re.findall(r'font-size\s*:[^;"\']*\b\d+(?:\.\d+)?px\b', s)
+              if px_inline:
+                  errors.append(f"{f}: inline px font-size found: {px_inline}")
+              for img in re.findall(r'<img\b[^>]+>', s):
+                  img_count += 1
+                  for attr in ('alt="', 'width="', 'height="', 'decoding="async"'):
+                      if attr not in img:
+                          errors.append(f"{f}: <img> missing {attr}")
+                  src = re.search(r'\bsrc="([^"]+)"', img)
+                  if not src or not os.path.isfile(src.group(1).lstrip('/')):
+                      errors.append(f"{f}: <img> src missing on disk: {src.group(1) if src else 'none'}")
+                  srcset = re.search(r'\bsrcset="([^"]+)"', img)
+                  if srcset:
+                      for part in srcset.group(1).split(','):
+                          url = part.strip().split()[0]
+                          if not os.path.isfile(url.lstrip('/')):
+                              errors.append(f"{f}: srcset file missing on disk: {url}")
+
+          # 4. Zero px font-size rules in assets/style.css and balanced braces
+          css = open('assets/style.css', encoding='utf-8').read()
+          if css.count('{') != css.count('}'):
+              errors.append("assets/style.css: unbalanced braces")
+          px_css = re.findall(r'font-size\s*:[^;]*\b\d+(?:\.\d+)?px\b', css)
+          if px_css:
+              errors.append(f"assets/style.css: px font-size rules found: {px_css}")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"Guardrails OK: {len(files)} pages, {img_count} <img> tags, all assets under budget, 0 px font-sizes.")
+          EOF
+
       - name: Sitemap uses trailing-slash canonicals
         run: |
           set -euo pipefail
