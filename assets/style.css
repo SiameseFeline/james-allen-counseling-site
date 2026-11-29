@@ -333,6 +333,7 @@ nav.main a:hover { color: var(--pine); text-decoration: none; }
 
 /* Sections */
 section { padding: 56px 0; }
+section[id] { scroll-margin-top: 84px; }
 @media (min-width: 700px) { section { padding: 80px 0; } }
 section .label {
   display: block;
@@ -512,14 +513,14 @@ section h2 {
 .steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 24px;
 }
 @media (max-width: 820px) {
-  .steps { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; gap: 22px; }
 }
 .step {
   border-top: 3px solid var(--pine);
-  padding: 18px 2px 0;
+  padding: 20px 4px 4px;
 }
 .step .num {
   font-family: "Newsreader", Georgia, serif;
@@ -530,7 +531,7 @@ section h2 {
 }
 .step h3 {
   font-size: clamp(1.25rem, 1.12rem + 0.5vw, 1.4375rem);
-  margin: 8px 0 8px;
+  margin: 6px 0 10px;
 }
 .step p {
   margin: 0;
@@ -647,6 +648,12 @@ section h2 {
 }
 .sec-head .label { margin-bottom: 8px; }
 .sec-head h2 { margin: 0; }
+.sec-head p {
+  margin: 12px 0 0;
+  color: var(--ink-2);
+  max-width: 60ch;
+  line-height: 1.62;
+}
 .crisis {
   margin-top: 28px;
   padding: 16px 18px;
@@ -709,14 +716,26 @@ section h2 {
 .card-link:hover { text-decoration: underline; }
 
 /* Visit / contact */
+.visit {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+}
 .visit-grid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 36px;
-  align-items: start;
+  align-items: center;
 }
 @media (max-width: 880px) {
   .visit-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+.visit img {
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  width: 100%;
+  margin-top: 20px;
 }
 .visit h2 {
   font-size: clamp(1.625rem, 1.25rem + 1.65vw, 2.5rem);
@@ -734,6 +753,7 @@ section h2 {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 24px 20px;
+  box-shadow: var(--shadow);
 }
 @media (min-width: 640px) {
   .contact-card { padding: 28px 26px; }
