@@ -19,7 +19,7 @@ jobs:
           for f in index.html _redirects _headers robots.txt sitemap.xml llms.txt assets/style.css assets/site.js; do
             test -f "$f" || { echo "Missing: $f"; exit 1; }
           done
-          for d in about-james-allen marriage-counseling family-counseling adhd-support addiction-recovery anger-management-conflict-resolution speaking-seminars services depression-counseling anxiety-counseling grief-trauma-counseling bipolar-counseling communication-skills career-development personal-relationships single-adult-relationships divorce-recovery premarital-counseling; do
+          for d in about-james-allen approach visit marriage-counseling family-counseling adhd-support addiction-recovery anger-management-conflict-resolution speaking-seminars services depression-counseling anxiety-counseling grief-trauma-counseling bipolar-counseling communication-skills career-development personal-relationships single-adult-relationships divorce-recovery premarital-counseling; do
             test -f "$d/index.html" || { echo "Missing: $d/index.html"; exit 1; }
           done
           echo "All required files present."
