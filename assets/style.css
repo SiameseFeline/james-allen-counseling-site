@@ -915,3 +915,20 @@ footer a:hover { color: var(--pine); text-decoration: underline; }
 @media (max-width: 900px) {
   .page-hero-grid { grid-template-columns: 1fr; gap: 28px; }
 }
+
+/* 404 page */
+.not-found {
+  padding-block: 5rem;
+  text-align: center;
+}
+.not-found p {
+  max-width: 48ch;
+  margin: 0 auto 24px;
+  color: var(--ink-2);
+}
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}

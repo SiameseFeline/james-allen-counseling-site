@@ -95,5 +95,43 @@ build_portrait_4x5() {
   done
 }
 
+build_responsive_variants() {
+  local name="$1"
+  local src=""
+  for ext in png jpg jpeg tif tiff; do
+    if [[ -f "$SRC_DIR/$name.$ext" ]]; then
+      src="$SRC_DIR/$name.$ext"
+      break
+    fi
+  done
+  if [[ -z "$src" && -f "$OUT_DIR/$name.jpg" ]]; then
+    src="$OUT_DIR/$name.jpg"
+  fi
+  if [[ -z "$src" ]]; then
+    echo "Skipping $name (no source found)"
+    return 0
+  fi
+
+  local w h
+  w=$(sips -g pixelWidth "$src" | awk '/pixelWidth/ {print $2}')
+  h=$(sips -g pixelHeight "$src" | awk '/pixelHeight/ {print $2}')
+  echo "Building responsive variants for '$name' from ${w}x${h}..."
+
+  for target_w in 640 480; do
+    if (( w > target_w )); then
+      sips --resampleWidth "$target_w" -s format jpeg -s formatOptions 74 "$src" --out "$OUT_DIR/${name}-${target_w}.jpg" >/dev/null
+      local ow oh sz
+      ow=$(sips -g pixelWidth "$OUT_DIR/${name}-${target_w}.jpg" | awk '/pixelWidth/ {print $2}')
+      oh=$(sips -g pixelHeight "$OUT_DIR/${name}-${target_w}.jpg" | awk '/pixelHeight/ {print $2}')
+      sz=$(wc -c < "$OUT_DIR/${name}-${target_w}.jpg" | tr -d ' ')
+      printf "  %-32s %4sx%-4s  %6d bytes\n" "${name}-${target_w}.jpg" "$ow" "$oh" "$sz"
+    fi
+  done
+}
+
 build_portrait_4x5 "james-allen"
+build_responsive_variants "couple-counseling"
+build_responsive_variants "family-counseling"
+build_responsive_variants "counselor-listening"
+build_responsive_variants "pines-woodlands"
 echo "Done."
