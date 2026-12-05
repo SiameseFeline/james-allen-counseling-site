@@ -1,49 +1,39 @@
 # James Allen & Associates — Christian Counseling
 
-> Professional Christian counseling for individuals, couples, and families in The Woodlands, Texas.
+> Licensed Christian counseling for individuals, couples, and families in The Woodlands, Texas. Led by James Allen, LPC, LMFT, LCDC, with more than 20 years of pastoral ministry and clinical counseling experience.
 
-## Site
-- Canonical: https://woodlandschristiancounseling.com/
+## Practice Information
+- Website: [woodlandschristiancounseling.com](https://woodlandschristiancounseling.com/)
 - Phone: (281) 413-8063
 - Address: 26205 Oak Ridge Drive, Suite 111, The Woodlands, TX 77380
+- Service Area: The Woodlands, Spring, Conroe, Tomball, Magnolia, and North Houston, TX
+- Credentials: Licensed Professional Counselor (LPC), Licensed Marriage and Family Therapist (LMFT), Licensed Chemical Dependency Counselor (LCDC), M.Ed. Counseling, Certified Sex Addictions Specialist
 
-## Services hub
-- /services/ — Full catalog of counseling services
+## Main Pages
+- [Home](https://woodlandschristiancounseling.com/): Overview of Christian counseling services, approach, FAQs, and scheduling in The Woodlands, TX.
+- [All Counseling Services](https://woodlandschristiancounseling.com/services/): Full catalog of all 16 counseling and speaking services.
+- [About James Allen](https://woodlandschristiancounseling.com/about-james-allen/): Biography, Texas clinical credentials (LPC, LMFT, LCDC), education, and pastoral background.
+- [Our Counseling Approach](https://woodlandschristiancounseling.com/approach/): How licensed clinical care and Christian faith work together at the client's pace, confidentiality, and first-session expectations.
+- [Visit & Contact](https://woodlandschristiancounseling.com/visit/): Office location, Google Maps directions, appointment scheduling, and 988/911 crisis resources.
+- [Speaking & Seminars](https://woodlandschristiancounseling.com/speaking-seminars/): 11 seminar topics for schools, churches, and community groups (no speaking fee; honorarium customary).
 
-## Core services
-- /marriage-counseling/ — Marriage & premarital counseling
-- /family-counseling/ — Family, parenting, blended families
-- /adhd-support/ — ADHD support for children, teens, and adults
-- /addiction-recovery/ — Alcohol, drugs, sex addiction, food patterns, other destructive cycles
-- /anger-management-conflict-resolution/ — Anger management and conflict resolution
+## Marriage, Family & Life Transitions
+- [Marriage Counseling](https://woodlandschristiancounseling.com/marriage-counseling/): Guided, faith-honoring counseling to rebuild communication, trust, and closeness.
+- [Premarital Counseling](https://woodlandschristiancounseling.com/premarital-counseling/): Structured preparation for engaged and seriously dating couples on communication, conflict, finances, and expectations.
+- [Family Counseling](https://woodlandschristiancounseling.com/family-counseling/): Support for parenting strain, teens, and blended families.
+- [Divorce Recovery](https://woodlandschristiancounseling.com/divorce-recovery/): Compassionate, judgment-free counseling for grief, co-parenting, and rebuilding after divorce.
 
-## Mood & mental health
-- /depression-counseling/
-- /anxiety-counseling/
-- /bipolar-counseling/
-- /grief-trauma-counseling/
+## Mood, Grief & Recovery
+- [Depression Counseling](https://woodlandschristiancounseling.com/depression-counseling/): Practical, faith-aware care for persistent sadness, numbness, and exhaustion.
+- [Anxiety Counseling](https://woodlandschristiancounseling.com/anxiety-counseling/): Grounded tools for worry, panic, overthinking, and stress.
+- [Grief & Trauma Counseling](https://woodlandschristiancounseling.com/grief-trauma-counseling/): Paced, steady care after bereavement, shock, or painful past events.
+- [Bipolar Counseling](https://woodlandschristiancounseling.com/bipolar-counseling/): Routine, early-warning-sign planning, and relational support alongside psychiatric care.
+- [Addiction Recovery](https://woodlandschristiancounseling.com/addiction-recovery/): Confidential, judgment-free recovery counseling led by an LCDC for alcohol, drugs, sex addiction, and destructive cycles.
 
-## Relationships & life
-- /communication-skills/
-- /single-adult-relationships/
-- /personal-relationships/
-- /career-development/
-- /divorce-recovery/ — Divorce recovery, co-parenting, and rebuilding life after divorce
-- /premarital-counseling/ — Premarital counseling for engaged and seriously dating couples
-
-## Other pages
-- /about-james-allen/ — About James Allen (LPC, LMFT, LCDC)
-- /approach/ — Counseling approach, faith integration, confidentiality, and first session
-- /visit/ — Office location, directions, and scheduling in The Woodlands, TX
-- /speaking-seminars/ — Speaking for schools, churches, and civic groups
-
-## Credentials
-- Licensed Professional Counselor (LPC)
-- Licensed Marriage & Family Therapist (LMFT)
-- Licensed Chemical Dependency Counselor (LCDC)
-- Certified Sex Addictions Specialist
-- 20+ years pastoral ministry & counseling experience
-- Biblical, solution-focused approach when clients want it
-
-## Contact
-Call (281) 413-8063 to schedule. Serving The Woodlands, Spring, Conroe, Tomball, and Magnolia, Texas.
+## Focus, Relationships & Work
+- [ADHD Support](https://woodlandschristiancounseling.com/adhd-support/): Actionable strategies for focus, organization, and follow-through for children, teens, and adults.
+- [Anger Management & Conflict Resolution](https://woodlandschristiancounseling.com/anger-management-conflict-resolution/): Understanding triggers, responding calmly, and repairing strained relationships.
+- [Communication Skills](https://woodlandschristiancounseling.com/communication-skills/): Concrete listening, speaking, and conflict-repair skills for couples, families, and individuals.
+- [Personal Relationships](https://woodlandschristiancounseling.com/personal-relationships/): Healthy boundaries, friendship strain, and extended-family dynamics.
+- [Single Adult Relationships](https://woodlandschristiancounseling.com/single-adult-relationships/): Dating discernment, boundaries, loneliness, and healing from past relationships.
+- [Career Development](https://woodlandschristiancounseling.com/career-development/): Counseling for workplace burnout, leadership pressure, layoffs, and career crossroads.
