@@ -11,9 +11,26 @@
       chip.setAttribute("aria-pressed", "true");
       var target = document.getElementById(chip.getAttribute("data-target"));
       if (target) target.classList.add("highlight");
-      var page = chip.getAttribute("data-page");
-      var link = page ? '<a href="' + page + '">Learn more about this service</a> or ' : '<a href="#services">See this service below</a> or ';
-      result.innerHTML = chip.getAttribute("data-msg") + " " + link + '<a href="tel:+12814138063">call (281) 413-8063</a>.';
+
+      var msg = chip.getAttribute("data-msg") || "";
+      var page = chip.getAttribute("data-page") || "";
+      var isSafePath = page.charAt(0) === "/" && page.charAt(1) !== "/";
+
+      var svcLink = document.createElement("a");
+      svcLink.href = isSafePath ? page : "#services";
+      svcLink.textContent = isSafePath ? "Learn more about this service" : "See this service below";
+
+      var callLink = document.createElement("a");
+      callLink.href = "tel:+12814138063";
+      callLink.textContent = "call (281) 413-8063";
+
+      result.replaceChildren(
+        document.createTextNode(msg + " "),
+        svcLink,
+        document.createTextNode(" or "),
+        callLink,
+        document.createTextNode(".")
+      );
     });
   });
 })();
