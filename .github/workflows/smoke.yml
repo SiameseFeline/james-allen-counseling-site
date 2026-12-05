@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   smoke:
     name: smoke
@@ -146,6 +149,19 @@ jobs:
           px_css = re.findall(r'font-size\s*:[^;]*\b\d+(?:\.\d+)?px\b', css)
           if px_css:
               errors.append(f"assets/style.css: px font-size rules found: {px_css}")
+
+          # 5. Security & internal-link hygiene (no innerHTML, no internal 301 hops, rel=noopener noreferrer)
+          js = open('assets/site.js', encoding='utf-8').read()
+          if 'innerHTML' in js:
+              errors.append("assets/site.js: innerHTML sink not allowed")
+          for f in files:
+              s = open(f, encoding='utf-8').read()
+              for href in re.findall(r'(?:href|data-page)="(/[^"#?]*)"', s):
+                  if href != '/' and not href.endswith('/') and not href.startswith('/assets/') and href != '/sitemap.xml':
+                      errors.append(f"{f}: non-trailing-slash internal link {href}")
+              for a in re.findall(r'<a\b[^>]*target="_blank"[^>]*>', s):
+                  if 'noopener' not in a or 'noreferrer' not in a:
+                      errors.append(f"{f}: target=_blank missing noopener noreferrer")
 
           if errors:
               print("\n".join(errors))
